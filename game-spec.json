@@ -1,7 +1,7 @@
 {
  "game": "august-fan-box",
  "game_title": "August Fan Box",
- "version": "1.2.0",
+ "version": "1.2.1",
  "original_nscript_sha256": "70890b9d31ee6ddb8dba986d58e5b1685c96ea4c98a24d6b4809d30412825f9b",
  "translation_rows": "translation.jsonl",
  "script_chain": {

@@ -1,11 +1,11 @@
-# August Fan Box — English PC injector (kotohako translation v1.2.0)
+# August Fan Box — English PC injector (kotohako translation v1.2.1)
 
 This toolkit applies the kotohako English translation of **August Fan Box** to your
 own legally-owned copy of the game. It ships **no game content whatsoever** —
 no original script, no original or edited images. Every byte of game data it
 produces is transformed on your own machine from your own files.
 
-v1.2.0 uses the runtime **chrome-text overlay** system: the game's
+v1.2.1 uses the runtime **chrome-text overlay** system: the game's
 original menu and UI artwork is left completely untouched, and an
 overlay-capable engine draws the translated captions over the retail art at
 runtime from `chrome_text.jsonl`. No menu/UI images are re-typeset or replaced.
