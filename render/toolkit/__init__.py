@@ -1,1 +1,0 @@
-"""Tsuki graphics toolkit."""

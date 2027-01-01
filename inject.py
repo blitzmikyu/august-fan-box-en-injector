@@ -280,9 +280,19 @@ def main(argv=None):
             images = run_image_pipeline(game_dir, toolkit_dir, spec, work_root)
             print(f"  typeset images produced: {len(images)}")
 
+        # static overlay files shipped with the toolkit (e.g. chrome_text.jsonl
+        # runtime caption tables) are copied into the patched copy as-is.
+        static_overlays = {}
+        for dest_name, src_rel in (spec.get("static_overlays") or {}).items():
+            src = toolkit_dir / src_rel
+            if not src.is_file():
+                err(f"toolkit overlay file missing: {src}")
+            static_overlays[dest_name] = src
+
         # --- deliver
         print("\n== writing patched copy")
-        deliver(game_dir, output_dir, args.in_place, final_script, images, spec)
+        deliver(game_dir, output_dir, args.in_place, final_script, images, spec,
+                static_overlays=static_overlays)
         print("\ndone. See README.md for how to run the patched game.")
     finally:
         if args.keep_work:
@@ -292,7 +302,8 @@ def main(argv=None):
 
 
 def deliver(game_dir: Path, output_dir: Path | None, in_place: bool,
-            final_script: Path | None, images: dict, spec: dict):
+            final_script: Path | None, images: dict, spec: dict,
+            static_overlays: dict | None = None):
     """Write the patched game copy.
 
     Output-dir mode copies the original game tree (archives, movies, config)
@@ -343,6 +354,19 @@ def deliver(game_dir: Path, output_dir: Path | None, in_place: bool,
             shutil.copy2(path, dest)
             replaced += 1
         print(f"  {replaced} typeset image overrides written")
+
+    # static runtime overlay payloads (e.g. chrome_text.jsonl): original
+    # game artwork stays untouched and the engine composites translated
+    # captions at runtime.
+    if static_overlays:
+        for name, path in sorted(static_overlays.items()):
+            dest = target / name
+            if dest.exists() and not dest.samefile(path):
+                bak = target / (name + ".ja")
+                if not bak.exists():
+                    shutil.copy2(dest, bak)
+            shutil.copy2(path, dest)
+            print(f"  runtime overlay written: {name} ({dest.stat().st_size:,} bytes; original art untouched)")
 
 
 if __name__ == "__main__":
